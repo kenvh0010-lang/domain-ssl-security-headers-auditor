@@ -1,0 +1,59 @@
+{
+  "title": "Domain SSL, DNS & Security Headers Auditor Input",
+  "description": "Configure the list of domains and security checks (TLS/SSL, DNS email/CA records, and HTTP security headers) to audit.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains to Audit",
+      "type": "array",
+      "description": "List of domains or HTTPS URLs to audit (e.g., ['example.com', 'github.com']). Private IPs, localhost, and internal hostnames are strictly blocked.",
+      "editor": "stringList",
+      "default": [
+        "example.com",
+        "github.com"
+      ],
+      "prefill": [
+        "example.com",
+        "github.com"
+      ]
+    },
+    "maxDomains": {
+      "title": "Maximum Domains",
+      "type": "integer",
+      "description": "Maximum number of unique domains to process in a single run (1 to 100).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "timeoutMs": {
+      "title": "Timeout (ms)",
+      "type": "integer",
+      "description": "Network timeout in milliseconds for each DNS, TLS, and HTTP check per domain.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 60000
+    },
+    "checkDns": {
+      "title": "Check DNS Records (A, AAAA, MX, SPF, DMARC, CAA)",
+      "type": "boolean",
+      "description": "Inspect DNS A, AAAA, MX, TXT (SPF & DMARC), and CAA records.",
+      "default": true
+    },
+    "checkTls": {
+      "title": "Check TLS/SSL Certificate",
+      "type": "boolean",
+      "description": "Perform a direct TLS handshake on port 443 to inspect certificate validity, issuer, subject CN, expiration date, and protocol.",
+      "default": true
+    },
+    "checkHeaders": {
+      "title": "Check HTTP Security Headers",
+      "type": "boolean",
+      "description": "Fetch the domain over HTTP/HTTPS to verify HTTPS redirection and inspect security response headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy).",
+      "default": true
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

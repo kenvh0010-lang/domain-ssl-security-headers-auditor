@@ -1,0 +1,30 @@
+{
+  "name": "domain-ssl-security-headers-auditor",
+  "version": "1.0.0",
+  "description": "Domain SSL, DNS & Security Headers Auditor - Apify PPE & MCP Actor for automated B2B domain security posture checks",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/actor.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.8.0"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "ssl",
+    "tls",
+    "dns",
+    "security-headers",
+    "devops",
+    "secops",
+    "b2b"
+  ],
+  "author": "Apify B2B Expansion",
+  "license": "Apache-2.0"
+}

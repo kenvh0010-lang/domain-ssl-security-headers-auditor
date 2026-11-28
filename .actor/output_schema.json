@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Domain SSL, DNS & Security Headers Audit Output",
+  "description": "Audit results per domain and summary report stored in the default Key-Value Store.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Audited Domains Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Audit Summary Report",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/SUMMARY"
+    }
+  }
+}

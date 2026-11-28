@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-ssl-security-headers-auditor",
+  "title": "Domain SSL, DNS & Security Headers Auditor",
+  "description": "Fast, proxy-free B2B & MCP security posture auditor that inspects TLS/SSL certificates, DNS records (A, AAAA, MX, SPF, DMARC, CAA), and HTTP security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) with strict SSRF protection and automated A-F grading.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": false,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string",
+        "title": "Domain"
+      },
+      "reachable": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "HTTP/HTTPS Reachable"
+      },
+      "dnsResolvable": {
+        "type": "boolean",
+        "title": "DNS Resolvable"
+      },
+      "tlsReachable": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "TLS Port 443 Reachable"
+      },
+      "finalUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Final URL"
+      },
+      "statusCode": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "HTTP Status Code"
+      },
+      "httpsRedirect": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Redirects HTTP to HTTPS"
+      },
+      "tls": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "TLS / SSL Details",
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subjectCN": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validTo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "daysRemaining": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "protocol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expired": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dns": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "DNS Posture",
+        "properties": {
+          "a": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aaaa": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mx": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spfPresent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "dmarcPresent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "caaPresent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "caaIodefOnly": {
+            "type": "boolean"
+          },
+          "caaInheritedFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errors": {
+            "type": "object"
+          }
+        }
+      },
+      "securityHeaders": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Security Headers",
+        "properties": {
+          "hsts": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "csp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "xFrameOptions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "xContentTypeOptions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "referrerPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "permissionsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "missingHeaders": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Missing Security Headers",
+        "items": {
+          "type": "string"
+        }
+      },
+      "securityScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Security Score (0-100)"
+      },
+      "grade": {
+        "type": "string",
+        "title": "Security Grade"
+      },
+      "issues": {
+        "type": "array",
+        "title": "Detected Issues",
+        "items": {
+          "type": "string"
+        }
+      },
+      "auditedAt": {
+        "type": "string",
+        "title": "Audited At (ISO 8601)"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Security Posture Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "reachable",
+          "dnsResolvable",
+          "tlsReachable",
+          "grade",
+          "securityScore",
+          "statusCode",
+          "httpsRedirect",
+          "tls",
+          "missingHeaders",
+          "issues",
+          "auditedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "reachable": {
+            "label": "HTTP Reachable",
+            "format": "boolean"
+          },
+          "dnsResolvable": {
+            "label": "DNS Resolvable",
+            "format": "boolean"
+          },
+          "tlsReachable": {
+            "label": "TLS Reachable",
+            "format": "boolean"
+          },
+          "grade": {
+            "label": "Grade",
+            "format": "text"
+          },
+          "securityScore": {
+            "label": "Score",
+            "format": "number"
+          },
+          "statusCode": {
+            "label": "HTTP Status",
+            "format": "number"
+          },
+          "httpsRedirect": {
+            "label": "HTTPS Redirect",
+            "format": "boolean"
+          },
+          "tls": {
+            "label": "TLS Certificate",
+            "format": "object"
+          },
+          "missingHeaders": {
+            "label": "Missing Headers",
+            "format": "array"
+          },
+          "issues": {
+            "label": "Issues",
+            "format": "array"
+          },
+          "auditedAt": {
+            "label": "Audited At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
